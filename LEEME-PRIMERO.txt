@@ -1,0 +1,5 @@
+Gmail no permite enviar archivos .cmd, por eso backend/mvnw.cmd viene renombrado.
+Antes de correr el backend en Windows, renombra:
+  backend\mvnw.cmd.txt  ->  backend\mvnw.cmd
+(En PowerShell: Rename-Item backend\mvnw.cmd.txt mvnw.cmd)
+Despues segui el README.md.

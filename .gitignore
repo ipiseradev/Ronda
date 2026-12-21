@@ -1,0 +1,13 @@
+# Secretos
+.env
+.env.local
+*.env.local
+
+# SO / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.iml

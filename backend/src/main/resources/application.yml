@@ -1,0 +1,31 @@
+# Configuración de Ronda. Los valores vienen de variables de entorno
+# (o del archivo ../.env en la raíz del monorepo, ver .env.example).
+spring:
+  application:
+    name: ronda-backend
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ronda}
+    username: ${DB_USER:ronda}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # el esquema lo maneja Flyway, nunca Hibernate
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+ronda:
+  jwt:
+    secret: ${JWT_SECRET}   # mínimo 32 caracteres

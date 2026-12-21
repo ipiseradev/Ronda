@@ -1,0 +1,11 @@
+# Perfil de desarrollo: .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
+spring:
+  flyway:
+    # Además del esquema, carga los datos de prueba (solo en dev).
+    locations: classpath:db/migration,classpath:db/dev
+
+management:
+  endpoint:
+    health:
+      # Muestra el detalle de cada componente (incluida la base) en /actuator/health.
+      show-details: always

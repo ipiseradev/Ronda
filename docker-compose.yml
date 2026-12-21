@@ -1,0 +1,23 @@
+# Base de datos local para desarrollo.
+# Lee las variables de ./.env (copiar desde .env.example).
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: ronda-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ronda}
+      POSTGRES_USER: ${DB_USER:-ronda}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Definí DB_PASSWORD en .env}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - ronda-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ronda-pgdata:
