@@ -5,7 +5,8 @@ import { Boton } from '@/components/Boton';
 import { Campo } from '@/components/Campo';
 import { registrarse } from '@/features/auth/api/authApi';
 import { estiloEnlace, FormularioAuth } from '@/features/auth/components/FormularioAuth';
-import { errorDeEmail, errorDeNacimiento, fechaAIso, formatearFecha } from '@/features/auth/validaciones';
+import { errorDeEmail, errorDeNacimiento } from '@/features/auth/validaciones';
+import { fechaAIso, formatearFecha } from '@/lib/fechaTexto';
 import { ApiError, mensajeDeError } from '@/lib/http';
 
 type Errores = {

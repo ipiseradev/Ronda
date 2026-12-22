@@ -25,6 +25,8 @@ export function obtenerRondasExplorables(): Promise<RondaResumen[]> {
   return pedir('/rondas');
 }
 
+export type Lugar = LugarResumen & { direccion: string };
+
 export type CategoriaAporte = 'YERBA' | 'TERMO' | 'MATE' | 'COMIDA' | 'OTRO';
 
 export type UsuarioResumen = {
@@ -46,7 +48,7 @@ export type Aporte = {
 export type RondaDetalle = Omit<RondaResumen, 'lugar' | 'distanciaKm'> & {
   confirmada: boolean;
   chatCierraEn: string;
-  lugar: LugarResumen & { direccion: string };
+  lugar: Lugar;
   participantes: Participante[];
   aportes: Aporte[];
   soyParticipante: boolean;
@@ -71,4 +73,38 @@ export function agregarAporte(rondaId: string, categoria: CategoriaAporte, descr
 
 export function quitarAporte(rondaId: string, aporteId: string): Promise<void> {
   return pedir(`/rondas/${rondaId}/aportes/${aporteId}`, { metodo: 'DELETE' });
+}
+
+export type TipoMisRondas = 'proximas' | 'pasadas' | 'organizadas';
+
+export function obtenerMisRondas(tipo: TipoMisRondas): Promise<RondaResumen[]> {
+  return pedir(`/me/rondas?tipo=${tipo}`);
+}
+
+/** Solo los aprobados. */
+export function obtenerLugares(): Promise<Lugar[]> {
+  return pedir('/lugares');
+}
+
+export type DatosRonda = {
+  lugarId: string;
+  titulo: string;
+  /** Vacía si no tiene. */
+  descripcion: string;
+  /** Instante ISO 8601. */
+  inicio: string;
+  duracionMin: number;
+  cupoMaximo: number;
+};
+
+export function crearRonda(datos: DatosRonda): Promise<RondaDetalle> {
+  return pedir('/rondas', { metodo: 'POST', cuerpo: datos });
+}
+
+export function editarRonda(id: string, datos: DatosRonda): Promise<RondaDetalle> {
+  return pedir(`/rondas/${id}`, { metodo: 'PATCH', cuerpo: datos });
+}
+
+export function cancelarRonda(id: string): Promise<RondaDetalle> {
+  return pedir(`/rondas/${id}/cancelar`, { metodo: 'POST' });
 }

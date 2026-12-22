@@ -19,7 +19,7 @@ export function Campo({ etiqueta, error, ...input }: Props) {
         accessibilityLabel={etiqueta}
         placeholderTextColor="#6B7068"
         {...input}
-        style={[styles.input, error ? styles.inputConError : null]}
+        style={[styles.input, input.multiline ? styles.multilinea : null, error ? styles.inputConError : null]}
       />
       {error ? (
         <Text accessibilityLiveRegion="polite" style={styles.error}>
@@ -48,6 +48,11 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     color: colores.tinta,
     fontSize: 16,
+  },
+  multilinea: {
+    minHeight: 88,
+    paddingVertical: 10,
+    textAlignVertical: 'top',
   },
   inputConError: {
     borderColor: colores.rojo,

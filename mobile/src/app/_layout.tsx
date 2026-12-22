@@ -29,6 +29,7 @@ function Navegacion() {
       <Stack.Protected guard={sesion === 'abierta'} redirectTo="(auth)">
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="ronda/[id]/index" options={{ title: 'Ronda' }} />
+        <Stack.Screen name="ronda/[id]/editar" options={{ title: 'Editar ronda' }} />
         <Stack.Screen name="ronda/[id]/chat" options={{ title: 'Chat' }} />
         <Stack.Screen name="reportar" options={{ title: 'Reportar / Bloquear', presentation: 'modal' }} />
       </Stack.Protected>

@@ -32,3 +32,18 @@ export function formatearInicioBuenosAires(inicioUtc: string) {
     hora: formateadorHora.format(fecha),
   };
 }
+
+// Argentina no cambia la hora: siempre es UTC-3.
+const DESFASE_MS = 3 * 60 * 60 * 1000;
+
+/** Fecha y hora de Buenos Aires ("2026-12-23", "17:00") al instante que espera el backend. */
+export function aInstante(fechaIso: string, hora: string): Date {
+  return new Date(`${fechaIso}T${hora}:00-03:00`);
+}
+
+/** Inverso de aInstante, en el formato de los formularios: "23/12/2026" y "17:00". */
+export function aTextoLocal(inicioUtc: string): { fecha: string; hora: string } {
+  const local = new Date(new Date(inicioUtc).getTime() - DESFASE_MS).toISOString();
+  const [anio, mes, dia] = local.slice(0, 10).split('-');
+  return { fecha: `${dia}/${mes}/${anio}`, hora: local.slice(11, 16) };
+}

@@ -1,4 +1,4 @@
-import { Link, useLocalSearchParams } from 'expo-router';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import {
   ActivityIndicator,
@@ -13,7 +13,7 @@ import {
 
 import { Avatar } from '@/components/Avatar';
 import { Boton } from '@/components/Boton';
-import { anotarse, bajarse, obtenerRonda, type RondaDetalle } from '@/features/rondas/api/rondasApi';
+import { anotarse, bajarse, cancelarRonda, obtenerRonda, type RondaDetalle } from '@/features/rondas/api/rondasApi';
 import { Aportes } from '@/features/rondas/components/Aportes';
 import { Tarjeta } from '@/features/rondas/components/Tarjeta';
 import { formatearFechaLarga } from '@/lib/fechaBuenosAires';
@@ -145,7 +145,7 @@ type ParticipacionProps = {
   recargar: () => Promise<void>;
 };
 
-/** Anotarse o bajarse. Si el backend lo rechaza, muestra por qué y actualiza la ronda. */
+/** Anotarse o bajarse; para quien organiza, editar o cancelar. Si el backend lo rechaza, muestra por qué y actualiza la ronda. */
 function Participacion({ ronda, onRonda, recargar }: ParticipacionProps) {
   const [ocupado, setOcupado] = useState(false);
   const [confirmando, setConfirmando] = useState(false);
@@ -166,6 +166,7 @@ function Participacion({ ronda, onRonda, recargar }: ParticipacionProps) {
   }
 
   const anotar = () => hacer(async () => onRonda(await anotarse(ronda.id)));
+  const cancelar = () => hacer(async () => onRonda(await cancelarRonda(ronda.id)));
   const bajar = () =>
     hacer(async () => {
       await bajarse(ronda.id);
@@ -175,7 +176,29 @@ function Participacion({ ronda, onRonda, recargar }: ParticipacionProps) {
   const vigente = ronda.estado === 'ABIERTA' && !yaEmpezo(ronda);
   let contenido = null;
   if (ronda.soyOrganizador) {
-    contenido = <Text style={styles.aviso}>Organizás esta ronda.</Text>;
+    contenido = (
+      <>
+        <Text style={styles.aviso}>Organizás esta ronda.</Text>
+        {vigente && confirmando ? (
+          <>
+            <Text style={styles.texto}>
+              Nadie más va a poder anotarse y quienes van la verán como cancelada. No se puede deshacer.
+            </Text>
+            <Boton texto="Sí, cancelarla" variante="peligro" onPress={cancelar} cargando={ocupado} />
+            <Boton texto="No, volver" variante="secundario" onPress={() => setConfirmando(false)} />
+          </>
+        ) : null}
+        {vigente && !confirmando ? (
+          <>
+            <Boton
+              texto="Editar"
+              onPress={() => router.push({ pathname: '/ronda/[id]/editar', params: { id: ronda.id } })}
+            />
+            <Boton texto="Cancelar ronda" variante="secundario" onPress={() => setConfirmando(true)} />
+          </>
+        ) : null}
+      </>
+    );
   } else if (ronda.soyParticipante) {
     contenido = (
       <>

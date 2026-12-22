@@ -19,13 +19,13 @@ Cada etapa termina con: tests verdes, documentación (`docs/`) actualizada y la 
 ## Etapa 2: Rondas y cupo
 - [x] Carga inicial de lugares aprobados (migración de datos)
 - [x] Backend: armar ronda (solo lugares aprobados, cupo 4–10)
-- [ ] Mobile: pantalla Armar ronda
+- [x] Mobile: pantallas Armar y Editar ronda, y cancelarla
 - [x] Anotarse / bajarse sin sobreventa + **test de concurrencia**
 - [x] Backend: aportes (qué lleva cada uno)
 - [x] Mobile: aportes
 - [x] Backend: detalle de ronda y mis rondas
 - [x] Mobile: pantalla Detalle
-- [ ] Mobile: pantalla Mis rondas
+- [x] Mobile: pantalla Mis rondas
 
 ## Etapa 3: Explorar
 - [x] Backend: búsqueda por cercanía y fecha (lat/lng sin persistir, distancia redondeada)

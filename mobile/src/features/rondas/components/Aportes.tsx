@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Boton } from '@/components/Boton';
 import { Campo } from '@/components/Campo';
+import { Opciones } from '@/components/Opciones';
 import {
   agregarAporte,
   quitarAporte,
@@ -87,23 +88,7 @@ export function Aportes({ rondaId, aportes, puedeEditar, onCambio }: Props) {
 
       {puedeEditar ? (
         <>
-          <View accessibilityRole="radiogroup" accessibilityLabel="Categoría" style={styles.categorias}>
-            {(Object.keys(CATEGORIAS) as CategoriaAporte[]).map((opcion) => {
-              const elegida = opcion === categoria;
-              return (
-                <Pressable
-                  key={opcion}
-                  accessibilityRole="radio"
-                  aria-checked={elegida}
-                  onPress={() => setCategoria(opcion)}
-                  style={[styles.categoria, elegida && styles.categoriaElegida]}>
-                  <Text style={[styles.categoriaTexto, elegida && styles.categoriaTextoElegido]}>
-                    {CATEGORIAS[opcion]}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
+          <Opciones etiqueta="Categoría" opciones={CATEGORIAS} elegida={categoria} onElegir={setCategoria} />
           <Campo
             etiqueta="Qué llevás"
             value={descripcion}
@@ -149,30 +134,6 @@ const styles = StyleSheet.create({
     color: colores.rojo,
     fontSize: 14,
     fontWeight: '700',
-  },
-  categorias: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-  },
-  categoria: {
-    minHeight: 40,
-    justifyContent: 'center',
-    paddingHorizontal: 14,
-    borderRadius: 20,
-    borderWidth: 2,
-    borderColor: colores.tinta,
-  },
-  categoriaElegida: {
-    backgroundColor: colores.tinta,
-  },
-  categoriaTexto: {
-    color: colores.tinta,
-    fontSize: 14,
-    fontWeight: '700',
-  },
-  categoriaTextoElegido: {
-    color: colores.papel,
   },
   error: {
     color: colores.rojo,
