@@ -1,0 +1,8 @@
+# Se suma a application.yml en los tests.
+ronda:
+  jwt:
+    secret: secreto-de-test-con-al-menos-32-caracteres
+  tareas:
+    habilitadas: false   # los tests llaman a las tareas a mano
+  limites:
+    auth-por-minuto: 100000
