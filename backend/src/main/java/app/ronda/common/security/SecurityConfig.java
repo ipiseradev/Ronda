@@ -43,15 +43,16 @@ public class SecurityConfig {
     }
 
     /**
-     * CORS solo para dev: la app mobile corre en Expo Web (localhost:8081) y necesita
-     * llamar a la API en otro origen. No se registra este bean fuera de "dev", así que
-     * en el resto de los perfiles no hay ningún origen habilitado.
+     * CORS solo para dev: la app mobile corre en Expo Web y Expo elige el puerto
+     * dinámicamente (8081, 8082, 8083, ...) si el default está ocupado, por eso se
+     * permite cualquier puerto de localhost en vez de uno fijo. No se registra este
+     * bean fuera de "dev", así que en el resto de los perfiles no hay ningún origen habilitado.
      */
     @Bean
     @Profile("dev")
     CorsConfigurationSource corsConfigurationSource() {
         var config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:8081"));
+        config.setAllowedOriginPatterns(List.of("http://localhost:*"));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
 
