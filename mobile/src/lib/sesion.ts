@@ -8,6 +8,7 @@ export type Tokens = {
 };
 
 const CLAVE = 'ronda.sesion';
+const MARGEN_MS = 30_000;
 
 let tokens: Tokens | null = null;
 let renovacion: Promise<Tokens> | null = null;
@@ -17,12 +18,27 @@ export const haySesion = () => tokens !== null;
 
 /** Id de quien inició sesión, leído del access token. */
 export function usuarioActualId(): string | null {
+  return leerAccessToken()?.sub ?? null;
+}
+
+function leerAccessToken(): { sub: string; exp: number } | null {
   try {
     const datos = tokens!.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    return JSON.parse(atob(datos)).sub;
+    return JSON.parse(atob(datos));
   } catch {
     return null;
   }
+}
+
+/**
+ * Token para conexiones que no pasan por `pedir` (el chat en vivo). Lo renueva si está por
+ * vencer o si `forzar`, para cuando el servidor lo rechazó.
+ */
+export async function accessTokenVigente(forzar = false): Promise<string> {
+  if (!tokens) throw new ApiError('NO_AUTENTICADO', 'No hay una sesión abierta.', 401);
+  const vence = (leerAccessToken()?.exp ?? 0) * 1000;
+  const vigentes = forzar || vence - Date.now() < MARGEN_MS ? await renovar() : tokens;
+  return vigentes.accessToken;
 }
 
 /** Avisa cuando se abre o se cierra la sesión. Devuelve cómo dejar de escuchar. */

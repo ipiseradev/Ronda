@@ -35,11 +35,11 @@ Cada etapa termina con: tests verdes, documentación (`docs/`) actualizada y la 
 
 ## Etapa 4: Chat
 - [x] Backend: historial paginado y envío por REST, solo participantes
-- [ ] Mobile: pantalla Chat
+- [x] Mobile: pantalla Chat
 - [x] Backend: cierre del chat (`chat_cierra_en`)
-- [ ] Mobile: modo solo lectura
+- [x] Mobile: modo solo lectura
 - [x] Backend: tiempo real (WebSocket/STOMP)
-- [ ] Mobile: tiempo real y pantalla Chats
+- [x] Mobile: tiempo real y pantalla Chats
 
 ## Etapa 5: Seguridad y moderación
 - [x] Bloquear / desbloquear con filtro bidireccional en todos los listados

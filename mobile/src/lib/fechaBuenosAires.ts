@@ -5,7 +5,7 @@ const formateadorMes = new Intl.DateTimeFormat('es-AR', { month: 'short', timeZo
 const formateadorHora = new Intl.DateTimeFormat('es-AR', {
   hour: '2-digit',
   minute: '2-digit',
-  hour12: false,
+  hourCycle: 'h23',
   timeZone: ZONA_BUENOS_AIRES,
 });
 
@@ -21,6 +21,25 @@ export function formatearFechaLarga(inicioUtc: string): string {
   const fecha = new Date(inicioUtc);
   const dia = formateadorFechaLarga.format(fecha);
   return `${dia[0].toUpperCase()}${dia.slice(1)}, ${formateadorHora.format(fecha)} h`;
+}
+
+export function formatearHoraBuenosAires(instante: string): string {
+  return formateadorHora.format(new Date(instante));
+}
+
+/** "Hoy", "Ayer" o "Miércoles, 23 de diciembre" */
+export function formatearDia(instante: string): string {
+  const dia = formateadorFechaLarga.format(new Date(instante));
+  if (dia === formateadorFechaLarga.format(new Date())) return 'Hoy';
+  if (dia === formateadorFechaLarga.format(new Date(Date.now() - 86_400_000))) return 'Ayer';
+  return dia[0].toUpperCase() + dia.slice(1);
+}
+
+/** Corto, para listas: "17:05" si fue hoy, "23 DIC" si no. */
+export function formatearMomento(instante: string): string {
+  if (formatearDia(instante) === 'Hoy') return formatearHoraBuenosAires(instante);
+  const { dia, mes } = formatearInicioBuenosAires(instante);
+  return `${dia} ${mes}`;
 }
 
 /** Convierte un instante UTC (ISO 8601, como llega del backend) a hora de Buenos Aires. */
