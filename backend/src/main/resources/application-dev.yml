@@ -9,3 +9,8 @@ management:
     health:
       # Muestra el detalle de cada componente (incluida la base) en /actuator/health.
       show-details: always
+
+ronda:
+  ws:
+    # Expo Web, igual que el CORS de dev.
+    origenes: http://localhost:8081

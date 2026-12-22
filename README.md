@@ -8,7 +8,7 @@
 
 App para organizar juntadas de mate entre personas que no se conocen, siempre en lugares públicos.
 
-> Estado: **estructura inicial.** La app y el backend arrancan pero no tienen funcionalidades todavía.
+> Estado: **API del MVP completa; app en desarrollo** (por ahora cuentas y rondas; faltan chat, perfil y moderación).
 > Ver [ROADMAP.md](ROADMAP.md).
 
 ## Estructura
@@ -74,10 +74,11 @@ cd backend
 Spring lee el `.env` de la raíz automáticamente. Flyway aplica las migraciones al arrancar.
 
 El perfil `dev` además:
-- carga datos de prueba (`db/dev/R__datos_de_prueba.sql`): 3 lugares de San Telmo y 4 rondas, con las fechas renovadas en cada arranque;
+- carga datos de prueba (`db/dev/R__datos_de_prueba.sql`): 4 rondas con las fechas renovadas en cada arranque y cuentas para entrar,
+  como `organizador@ronda.dev`, `admin@ronda.dev` y `vecino1@ronda.dev`, todas con contraseña `ronda1234`;
 - muestra el detalle de la base en `/actuator/health`.
 
-Sin perfil (`.\mvnw.cmd spring-boot:run`) arranca solo con el esquema.
+Sin perfil (`.\mvnw.cmd spring-boot:run`) arranca con el esquema y los lugares iniciales, sin cuentas ni rondas.
 Comprobación (en otra terminal):
 
 ```powershell
@@ -85,12 +86,12 @@ curl.exe http://localhost:8080/actuator/health
 # {"status":"UP", ...}  (con perfil dev incluye "db": {"status":"UP", ...})
 ```
 
-Cualquier otra ruta responde `401`, porque todo requiere JWT.
+Salvo el registro, el login y Explorar, todo requiere JWT ([API](docs/api.md)).
 
 Tests (necesitan Docker corriendo, porque levantan un Postgres con Testcontainers):
 
 ```powershell
-.\mvnw.cmd test
+.\mvnw.cmd verify    # "test" solo corre los unitarios
 ```
 
 ### 4. Mobile
