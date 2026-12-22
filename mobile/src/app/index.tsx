@@ -1,6 +1,7 @@
 import { Redirect } from 'expo-router';
 
-// Sin auth todavía: entra directo a Explorar. En la etapa 1 redirige a /login si no hay sesión.
+import { useSesion } from '@/features/auth/SesionProvider';
+
 export default function Index() {
-  return <Redirect href="/explorar" />;
+  return <Redirect href={useSesion() === 'abierta' ? '/explorar' : '/login'} />;
 }

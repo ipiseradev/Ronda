@@ -1,4 +1,4 @@
-import { config } from '@/lib/config';
+import { pedir } from '@/lib/sesion';
 
 export type LugarResumen = {
   id: string;
@@ -21,10 +21,6 @@ export type RondaResumen = {
   distanciaKm: number | null;
 };
 
-export async function obtenerRondasExplorables(): Promise<RondaResumen[]> {
-  const respuesta = await fetch(`${config.apiUrl}/rondas`);
-  if (!respuesta.ok) {
-    throw new Error(`No se pudieron cargar las rondas (HTTP ${respuesta.status})`);
-  }
-  return respuesta.json();
+export function obtenerRondasExplorables(): Promise<RondaResumen[]> {
+  return pedir('/rondas');
 }

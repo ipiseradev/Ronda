@@ -12,7 +12,7 @@ Cada etapa termina con: tests verdes, documentación (`docs/`) actualizada y la 
 ## Etapa 1: Cuentas
 - [x] Backend: registro (validación +18), login, refresh con rotación, logout
 - [x] Manejo de errores uniforme (`ProblemDetail` + `codigo`)
-- [ ] Mobile: Registro y Login conectados, tokens en `expo-secure-store`, redirección según sesión
+- [x] Mobile: Registro y Login conectados, tokens en `expo-secure-store`, redirección según sesión
 - [x] Backend: `GET/PATCH /me`
 - [ ] Mobile: pantalla Perfil
 
