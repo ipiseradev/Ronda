@@ -1,5 +1,7 @@
 package app.ronda.rondas.dto;
 
+import app.ronda.rondas.domain.Ronda;
+
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
@@ -14,4 +16,10 @@ public record RondaResumenResponse(
         String estado,
         LugarResumenResponse lugar,
         Double distanciaKm) {
+
+    public static RondaResumenResponse de(Ronda r, Double distanciaKm) {
+        return new RondaResumenResponse(r.getId(), r.getTitulo(), r.getDescripcion(), r.getInicio(),
+                r.getDuracionMin(), r.getCupoMaximo(), r.getCupoOcupado(), r.getEstado().name(),
+                LugarResumenResponse.de(r.getLugar()), distanciaKm);
+    }
 }

@@ -18,6 +18,7 @@ Tres barreras, en la misma transacción:
 3. **Índice único parcial** `(ronda_id, usuario_id) WHERE estado = 'ACTIVA'`: nadie se anota dos veces.
 
 Bajarse decrementa `cupo_ocupado` en la misma transacción que cancela la participación.
+Bajarse, editar y cancelar toman antes la fila de la ronda (`SELECT ... FOR UPDATE`), así se ordenan con quien se anota.
 
 ## Alternativas descartadas
 - `SELECT ... FOR UPDATE` + conteo: correcto pero más código y más tiempo con el lock.
