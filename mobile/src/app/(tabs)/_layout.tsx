@@ -1,5 +1,8 @@
 import { Tabs } from 'expo-router/js-tabs';
 
+// Pantalla inicial del grupo; sin esto se abre la primera por orden alfabético.
+export const unstable_settings = { anchor: 'explorar' };
+
 // Barra inferior por defecto. El TabBar propio se agrega cuando se defina el diseño.
 export default function TabsLayout() {
   return (

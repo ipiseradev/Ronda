@@ -1,9 +1,11 @@
+import { Boton } from '@/components/Boton';
 import { PantallaVacia } from '@/components/PantallaVacia';
-import { Link } from 'expo-router';
+import { cerrarSesion } from '@/lib/sesion';
+
 export default function PerfilScreen() {
   return (
     <PantallaVacia titulo="Perfil">
-      <Link href="/login">Cerrar sesión</Link>
+      <Boton texto="Cerrar sesión" onPress={cerrarSesion} />
     </PantallaVacia>
   );
 }

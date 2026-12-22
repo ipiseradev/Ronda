@@ -44,6 +44,10 @@ erDiagram
 | Bloqueos | PK + índices en ambas columnas | Filtro bidireccional ([ADR 0005](adr/0005-bloqueos-y-visibilidad.md)) |
 | Nunca exponer ubicación de usuario | `usuario` sin ubicación | Coordenadas solo de lugares; lat/lng de búsqueda no se guardan ([ADR 0004](adr/0004-privacidad-de-ubicacion.md)) |
 
+## Tareas automáticas
+- Cada 5 minutos, las rondas `ABIERTA` cuyo horario terminó pasan a `FINALIZADA`.
+- Una vez por día se borran los refresh tokens vencidos.
+
 ## Valores por defecto a confirmar
 - `chat_cierra_en` = `inicio + duracion_min + 24 h`.
 - `duracion_min` entre 30 y 480.
