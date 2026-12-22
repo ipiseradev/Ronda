@@ -13,12 +13,17 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate   # el esquema lo maneja Flyway, nunca Hibernate
+    properties:
+      hibernate.default_batch_fetch_size: 50
   flyway:
     enabled: true
     locations: classpath:db/migration
 
 server:
   port: ${SERVER_PORT:8080}
+  # Detrás de un proxy, poner "native" para que el límite por IP use la IP real.
+  # Sin proxy debe quedar en "none": si no, cualquiera podría falsear su IP.
+  forward-headers-strategy: ${FORWARD_HEADERS:none}
 
 management:
   endpoints:
@@ -29,3 +34,8 @@ management:
 ronda:
   jwt:
     secret: ${JWT_SECRET}   # mínimo 32 caracteres
+    duracion-access: 15m
+    duracion-refresh: 30d
+  limites:
+    auth-por-minuto: ${LIMITE_AUTH_POR_MINUTO:20}           # por IP
+    mensajes-por-minuto: ${LIMITE_MENSAJES_POR_MINUTO:30}   # por usuario

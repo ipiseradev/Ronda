@@ -1,4 +1,4 @@
-import { config } from '@/lib/config';
+import { pedir } from '@/lib/sesion';
 
 export type LugarResumen = {
   id: string;
@@ -21,10 +21,54 @@ export type RondaResumen = {
   distanciaKm: number | null;
 };
 
-export async function obtenerRondasExplorables(): Promise<RondaResumen[]> {
-  const respuesta = await fetch(`${config.apiUrl}/rondas`);
-  if (!respuesta.ok) {
-    throw new Error(`No se pudieron cargar las rondas (HTTP ${respuesta.status})`);
-  }
-  return respuesta.json();
+export function obtenerRondasExplorables(): Promise<RondaResumen[]> {
+  return pedir('/rondas');
+}
+
+export type CategoriaAporte = 'YERBA' | 'TERMO' | 'MATE' | 'COMIDA' | 'OTRO';
+
+export type UsuarioResumen = {
+  id: string;
+  nombreVisible: string;
+  fotoUrl: string | null;
+};
+
+export type Participante = UsuarioResumen & { rol: 'ORGANIZADOR' | 'PARTICIPANTE' };
+
+export type Aporte = {
+  id: string;
+  categoria: CategoriaAporte;
+  descripcion: string;
+  usuario: UsuarioResumen;
+};
+
+/** Espeja RondaDetalleResponse del backend. */
+export type RondaDetalle = Omit<RondaResumen, 'lugar' | 'distanciaKm'> & {
+  confirmada: boolean;
+  chatCierraEn: string;
+  lugar: LugarResumen & { direccion: string };
+  participantes: Participante[];
+  aportes: Aporte[];
+  soyParticipante: boolean;
+  soyOrganizador: boolean;
+};
+
+export function obtenerRonda(id: string): Promise<RondaDetalle> {
+  return pedir(`/rondas/${id}`);
+}
+
+export function anotarse(id: string): Promise<RondaDetalle> {
+  return pedir(`/rondas/${id}/participaciones`, { metodo: 'POST' });
+}
+
+export function bajarse(id: string): Promise<void> {
+  return pedir(`/rondas/${id}/participaciones/me`, { metodo: 'DELETE' });
+}
+
+export function agregarAporte(rondaId: string, categoria: CategoriaAporte, descripcion: string): Promise<Aporte> {
+  return pedir(`/rondas/${rondaId}/aportes`, { metodo: 'POST', cuerpo: { categoria, descripcion } });
+}
+
+export function quitarAporte(rondaId: string, aporteId: string): Promise<void> {
+  return pedir(`/rondas/${rondaId}/aportes/${aporteId}`, { metodo: 'DELETE' });
 }
