@@ -9,6 +9,20 @@ const formateadorHora = new Intl.DateTimeFormat('es-AR', {
   timeZone: ZONA_BUENOS_AIRES,
 });
 
+const formateadorFechaLarga = new Intl.DateTimeFormat('es-AR', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  timeZone: ZONA_BUENOS_AIRES,
+});
+
+/** "Miércoles, 23 de diciembre, 17:00 h" */
+export function formatearFechaLarga(inicioUtc: string): string {
+  const fecha = new Date(inicioUtc);
+  const dia = formateadorFechaLarga.format(fecha);
+  return `${dia[0].toUpperCase()}${dia.slice(1)}, ${formateadorHora.format(fecha)} h`;
+}
+
 /** Convierte un instante UTC (ISO 8601, como llega del backend) a hora de Buenos Aires. */
 export function formatearInicioBuenosAires(inicioUtc: string) {
   const fecha = new Date(inicioUtc);

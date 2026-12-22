@@ -15,6 +15,16 @@ const oyentes = new Set<() => void>();
 
 export const haySesion = () => tokens !== null;
 
+/** Id de quien inició sesión, leído del access token. */
+export function usuarioActualId(): string | null {
+  try {
+    const datos = tokens!.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(datos)).sub;
+  } catch {
+    return null;
+  }
+}
+
 /** Avisa cuando se abre o se cierra la sesión. Devuelve cómo dejar de escuchar. */
 export function alCambiarSesion(oyente: () => void) {
   oyentes.add(oyente);

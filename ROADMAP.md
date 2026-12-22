@@ -22,9 +22,10 @@ Cada etapa termina con: tests verdes, documentación (`docs/`) actualizada y la 
 - [ ] Mobile: pantalla Armar ronda
 - [x] Anotarse / bajarse sin sobreventa + **test de concurrencia**
 - [x] Backend: aportes (qué lleva cada uno)
-- [ ] Mobile: aportes
+- [x] Mobile: aportes
 - [x] Backend: detalle de ronda y mis rondas
-- [ ] Mobile: pantallas Detalle y Mis rondas
+- [x] Mobile: pantalla Detalle
+- [ ] Mobile: pantalla Mis rondas
 
 ## Etapa 3: Explorar
 - [x] Backend: búsqueda por cercanía y fecha (lat/lng sin persistir, distancia redondeada)

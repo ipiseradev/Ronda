@@ -8,7 +8,7 @@
 
 App para organizar juntadas de mate entre personas que no se conocen, siempre en lugares públicos.
 
-> Estado: **API del MVP completa; app en desarrollo** (por ahora registro, login y Explorar).
+> Estado: **API del MVP completa; app en desarrollo** (por ahora registro, login, Explorar y detalle de ronda).
 > Ver [ROADMAP.md](ROADMAP.md).
 
 ## Estructura

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 
 import { obtenerRondasExplorables, type RondaResumen } from '@/features/rondas/api/rondasApi';
 import { TicketCard } from '@/features/rondas/components/TicketCard';
+import { useCargarAlEnfocar } from '@/lib/useCargarAlEnfocar';
 import { colores } from '@/theme/colores';
 
 export default function ExplorarScreen() {
@@ -11,6 +12,7 @@ export default function ExplorarScreen() {
   const [refrescando, setRefrescando] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Al volver del detalle actualiza sin tapar la lista: el cupo pudo cambiar.
   const cargar = useCallback(async () => {
     try {
       setError(null);
@@ -18,17 +20,16 @@ export default function ExplorarScreen() {
       setRondas(datos);
     } catch {
       setError('No pudimos cargar las rondas. Revisá tu conexión e intentá de nuevo.');
+    } finally {
+      setCargando(false);
     }
   }, []);
 
-  useEffect(() => {
-    setCargando(true);
-    cargar().finally(() => setCargando(false));
-  }, [cargar]);
+  useCargarAlEnfocar(cargar);
 
   const onReintentar = useCallback(() => {
     setCargando(true);
-    cargar().finally(() => setCargando(false));
+    cargar();
   }, [cargar]);
 
   const onRefrescar = useCallback(async () => {
